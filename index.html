@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road to the Oche – Version 0.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🎯</div>
+        <div><strong>ROAD TO THE OCHE</strong><small>CAREER MANAGER · v0.1</small></div>
+      </div>
+      <div class="side-label">KARRIERE</div>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard">▦ <span>Übersicht</span></button>
+        <button class="nav-btn" data-tab="training">◎ <span>Training</span></button>
+        <button class="nav-btn" data-tab="tournaments">🏆 <span>Turniere</span></button>
+        <button class="nav-btn" data-tab="life">⌂ <span>Privatleben</span></button>
+        <button class="nav-btn" data-tab="skills">✦ <span>Skilltree</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile">
+          <div class="avatar" id="sideAvatar">?</div>
+          <div><strong id="sideName">Neuer Spieler</strong><small id="sideRank">Hobbyspieler</small></div>
+        </div>
+        <button class="subtle-btn full" id="saveBtn">↧ Spielstand speichern</button>
+        <button class="subtle-btn full danger-text" id="resetBtn">↻ Neues Spiel</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="dateLabel">MONTAG · TAG 1</div><h1 id="pageTitle">Karriereübersicht</h1></div>
+        <div class="top-actions">
+          <div class="top-pill"><span>💶</span><strong id="moneyTop">€ 250</strong></div>
+          <div class="top-pill"><span>📅</span><strong id="dayTop">Tag 1</strong></div>
+        </div>
+      </header>
+
+      <section id="setupScreen" class="setup-screen hidden">
+        <div class="setup-card">
+          <div class="setup-icon">🎯</div>
+          <div class="eyebrow">DEINE GESCHICHTE BEGINNT</div>
+          <h1>Dein Weg zum Oche.</h1>
+          <p class="muted">Vom Hobbyspieler im eigenen Zimmer bis auf die große Dartbühne. Jede Entscheidung zählt.</p>
+          <label for="playerName">Wie heißt dein Spieler?</label>
+          <input id="playerName" maxlength="22" placeholder="Spielername" value="Alex">
+          <label>Wähle deinen Charakter</label>
+          <div class="gender-choice">
+            <button class="gender selected" data-gender="m"><span>👨</span><b>Mann</b><small>Offene Turniere</small></button>
+            <button class="gender" data-gender="f"><span>👩</span><b>Frau</b><small>Offene Turniere + Frauenliga</small></button>
+          </div>
+          <button class="primary-btn wide" id="startGame">Karriere starten <span>→</span></button>
+          <p class="tiny muted">Version 0.1 · Dein Spiel wird automatisch in diesem Browser gespeichert.</p>
+        </div>
+      </section>
+
+      <section id="gameContent">
+        <section class="tab-panel active" id="dashboard">
+          <div class="welcome-banner">
+            <div><div class="eyebrow light">DEIN ERSTES KAPITEL</div><h2 id="welcomeTitle">Willkommen zurück!</h2><p>Dein Zimmer. Deine Darts. Deine Karriere.</p></div>
+            <div class="banner-dart">🎯</div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span>AKTUELLER AVERAGE</span><span>◎</span></div><div class="stat-value" id="avgValue">35.00</div><div class="stat-foot">3-Dart-Average</div></article>
+            <article class="stat-card"><div class="stat-head"><span>SKILLPUNKTE</span><span>✦</span></div><div class="stat-value" id="pointsValue">0</div><div class="stat-foot">Für deinen Skilltree</div></article>
+            <article class="stat-card"><div class="stat-head"><span>STRESS</span><span>⌁</span></div><div class="stat-value"><span id="stressValue">15</span><small>/ 100</small></div><div class="meter"><i id="stressBar"></i></div></article>
+            <article class="stat-card"><div class="stat-head"><span>FORM</span><span>↗</span></div><div class="stat-value" id="formValue">Solide</div><div class="stat-foot">Beeinflusst deine Leistung</div></article>
+          </div>
+          <div class="content-grid">
+            <article class="panel room-panel">
+              <div class="panel-heading"><div><div class="eyebrow">DEIN ZUHAUSE</div><h3>Das Dartzimmer</h3></div><span class="tag">Level 1</span></div>
+              <div class="room-art">
+                <div class="room-wall"><div class="poster">ROAD<br><b>TO THE<br>OCHE</b></div><div class="board"><div class="board-ring"><div class="board-inner"><div class="board-core"></div></div></div></div><div class="shelf"><span>🏆</span><span>📚</span><span>🎯</span></div></div>
+                <div class="room-floor"></div>
+              </div>
+              <div class="room-caption"><span>📍 Dein Zimmer</span><span>Hier beginnt alles.</span></div>
+            </article>
+            <article class="panel day-panel">
+              <div class="panel-heading"><div><div class="eyebrow">TAGESPLAN</div><h3>Dein heutiger Tag</h3></div><span class="tag" id="hoursTag">16 Std. frei</span></div>
+              <div class="time-summary"><strong id="hoursLeft">16</strong><span>Stunden übrig</span></div>
+              <div class="progress-track"><i id="timeBar"></i></div>
+              <div id="activityList" class="activity-list"><div class="empty-state">Noch keine Aktivitäten geplant. Starte deinen Tag!</div></div>
+              <button class="primary-btn wide" id="nextDayBtn">Tag beenden <span>→</span></button>
+            </article>
+          </div>
+          <div class="panel quick-panel">
+            <div class="panel-heading"><div><div class="eyebrow">SCHNELLZUGRIFF</div><h3>Was möchtest du heute machen?</h3></div></div>
+            <div class="quick-actions">
+              <button class="action-tile" data-action="train"><span>🎯</span><b>Trainieren</b><small>2 Stunden · Skills</small></button>
+              <button class="action-tile" data-action="work"><span>💼</span><b>Arbeiten</b><small>8 Stunden · + Geld</small></button>
+              <button class="action-tile" data-action="relax"><span>🛋️</span><b>Entspannen</b><small>2 Stunden · - Stress</small></button>
+              <button class="action-tile" data-action="tournament"><span>🏆</span><b>Turnier spielen</b><small>4 Stunden · Wettbewerb</small></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="training">
+          <div class="section-intro"><div class="eyebrow">WERDE BESSER</div><h2>Training</h2><p>Regelmäßiges Training verbessert deine Fähigkeiten. Zu viel Belastung erhöht allerdings deinen Stress.</p></div>
+          <div class="training-layout">
+            <div class="panel training-feature"><div class="feature-icon">🎯</div><div class="eyebrow">TRAININGSEINHEIT</div><h3>501 – Scoring & Konstanz</h3><p class="muted">Eine ausgewogene Einheit an deinem Board. Du sammelst Erfahrung und kannst Skillpunkte erhalten.</p><div class="feature-meta"><span>◷ 2 Stunden</span><span>✦ Chance auf Skillpunkte</span></div><button class="primary-btn" data-action="train">Training starten →</button></div>
+            <div class="panel"><div class="eyebrow">DEINE LEISTUNG</div><h3>Spielerwerte</h3><div class="skill-line"><span>Scoring</span><b id="scoringVal">35</b></div><div class="meter"><i id="scoringBar"></i></div><div class="skill-line"><span>Checkout</span><b id="checkoutVal">25</b></div><div class="meter"><i id="checkoutBar"></i></div><div class="skill-line"><span>Konstanz</span><b id="consistencyVal">30</b></div><div class="meter"><i id="consistencyBar"></i></div></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tournaments">
+          <div class="section-intro"><div class="eyebrow">ZEIG WAS DU KANNST</div><h2>Turniere</h2><p>Deine ersten Wettbewerbe sind kleine lokale Turniere. Sammle Erfahrung, Preisgeld und Skillpunkte.</p></div>
+          <div class="tournament-card panel"><div class="trophy-art">🏆</div><div class="tournament-info"><span class="tag green">OFFEN FÜR ALLE</span><h3>Lokales Kneipen-Turnier</h3><p class="muted">Einsteigerfreundliches Turnier in deiner Region. Gespielt wird im K.-o.-System.</p><div class="tournament-meta"><span>◷ 4 Stunden</span><span>💶 1. Platz: € 80</span><span>✦ Skillpunkte möglich</span></div><button class="primary-btn" data-action="tournament">An Turnier teilnehmen →</button></div></div>
+          <div class="panel notice"><b>Hinweis zu Verbänden</b><p>Die Verbände und die Frauenliga werden in einer späteren Version ergänzt. In Version 0.1 kannst du deine Karriere mit lokalen Turnieren beginnen.</p></div>
+          <div class="panel"><div class="panel-heading"><h3>Deine Turnierbilanz</h3></div><div class="stats-grid compact"><div><small>TEILNAHMEN</small><strong id="playedTournaments">0</strong></div><div><small>SIEGE</small><strong id="tournamentWins">0</strong></div><div><small>PREISGELD</small><strong id="prizeMoney">€ 0</strong></div></div></div>
+        </section>
+
+        <section class="tab-panel" id="life">
+          <div class="section-intro"><div class="eyebrow">MEHR ALS NUR DARTS</div><h2>Privatleben & Beruf</h2><p>Eine Karriere kostet Zeit und Geld. Dein Beruf bleibt auch dann bestehen, wenn du später Profi wirst.</p></div>
+          <div class="life-grid">
+            <div class="panel"><div class="life-icon">💼</div><div class="eyebrow">DEIN BERUF</div><h3 id="jobTitle">Aushilfe</h3><p class="muted">Du arbeitest, um deine laufenden Kosten zu bezahlen.</p><div class="job-pay"><strong>€ 90</strong><small>pro Arbeitstag</small></div><button class="primary-btn" data-action="work">Arbeitszeit leisten · 8 Std.</button></div>
+            <div class="panel"><div class="life-icon">🛋️</div><div class="eyebrow">AUSGLEICH</div><h3>Freizeit & Erholung</h3><p class="muted">Nimm dir Zeit für dich. Erholung senkt Stress und hilft dir, konzentriert zu bleiben.</p><div class="job-pay"><strong>-15</strong><small>Stress bei Entspannung</small></div><button class="secondary-btn" data-action="relax">Entspannen · 2 Std.</button></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><h3>Dein Kontostand</h3><strong class="money-large" id="lifeMoney">€ 250</strong></div><p class="muted">Am Ende jedes Tages fallen € 25 Lebenshaltungskosten an.</p></div>
+        </section>
+
+        <section class="tab-panel" id="skills">
+          <div class="section-intro"><div class="eyebrow">ENTWICKLE DEIN SPIEL</div><h2>Skilltree</h2><p>Gib deine Skillpunkte aus, um gezielt besser zu werden. Jede Verbesserung kostet Punkte.</p></div>
+          <div class="points-banner"><span>✦</span><div><b id="skillPointsBanner">0 Skillpunkte</b><small>Verdiene Punkte durch Training und Turniere.</small></div></div>
+          <div class="tree-grid">
+            <article class="panel tree-card"><div class="tree-icon">📈</div><h3>Scoring</h3><p class="muted">Verbessert deinen Average und deine Punktzahl.</p><div class="tree-level">Level <b id="levelScoring">1</b></div><button class="secondary-btn skill-up" data-skill="scoring">+1 Level · 2 Punkte</button></article>
+            <article class="panel tree-card"><div class="tree-icon">🎯</div><h3>Checkout</h3><p class="muted">Hilft dir, Legs auf Doppelfeldern zu beenden.</p><div class="tree-level">Level <b id="levelCheckout">1</b></div><button class="secondary-btn skill-up" data-skill="checkout">+1 Level · 2 Punkte</button></article>
+            <article class="panel tree-card"><div class="tree-icon">🧠</div><h3>Konstanz</h3><p class="muted">Verringert Leistungsschwankungen und Stress-Effekte.</p><div class="tree-level">Level <b id="levelConsistency">1</b></div><button class="secondary-btn skill-up" data-skill="consistency">+1 Level · 2 Punkte</button></article>
+            <article class="panel tree-card locked"><div class="tree-icon">🔥</div><h3>Bühnenpräsenz</h3><p class="muted">Wird in einer späteren Version freigeschaltet.</p><div class="tree-level">GESPERRT</div><button class="secondary-btn" disabled>Demnächst verfügbar</button></article>
+          </div>
+        </section>
+      </section>
+      <footer>ROAD TO THE OCHE <span>·</span> VERSION 0.1 <span>·</span> DEINE KARRIERE, DEINE ENTSCHEIDUNGEN</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="resultModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalIcon" class="modal-icon">🎯</div><div class="eyebrow">ERGEBNIS</div><h2 id="modalTitle">Training abgeschlossen</h2><p id="modalText"></p><button class="primary-btn wide" id="modalOk">Weiter</button></div></div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
